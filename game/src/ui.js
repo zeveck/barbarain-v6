@@ -409,6 +409,11 @@ export function showCard({ img: bg, tint, kicker, title, text, list, buttons = [
 }
 
 // ---------- toasts ----------
+export function clearToasts() {
+  const host = $('#toasts');
+  if (host) host.innerHTML = '';
+}
+
 export function toast(text) {
   const t = el('div', { class: 'toast', text });
   $('#toasts').append(t);
