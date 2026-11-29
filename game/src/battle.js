@@ -279,7 +279,7 @@ async function battleEffects(list) {
     if (e.endBattle) return finishWin();
     if (e.phase !== undefined) {
       battle.phase = e.phase; tintCache.clear();
-      if (B.auto && B.policy !== 'auto') { B.auto = false; U.toast('The battle changes! You take over.'); }
+      if (B.auto && B.policy !== 'auto') { B.auto = false; U.clearToasts(); U.toast('The battle changes! You take over.'); }
       sfx('roar'); U.shake();
       continue;
     }
@@ -334,7 +334,7 @@ async function checkEnd() {
     return 'lose';
   }
   if (B.auto && B.policy !== 'auto' && liveParty().some(id => S.members[id].hp / stats(id).maxhp < 0.3)) {
-    B.auto = false; U.toast('Someone is badly hurt. You take over.');
+    B.auto = false; U.clearToasts(); U.toast('Someone is badly hurt. You take over.');
   }
   return null;
 }
@@ -491,7 +491,7 @@ function chooseAction(id) {
         ['Flee', 'battle:flee', () => resolve('flee'), !fleeOk],
         ['Repeat', 'battle:repeat', () => { battle.repeatRound = true; resolve(battle.last[id] ? repeatAction(id) : autoAction(id)); }, !Object.keys(battle.last).length],
         ['Auto', 'battle:auto', () => { battle.autoRound = true; resolve(autoAction(id)); }],
-        ['Auto all', 'battle:auto-all', () => { B.auto = true; U.toast('Auto battle: tap Stop to take over'); resolve(autoAction(id)); }],
+        ['Auto all', 'battle:auto-all', () => { B.auto = true; U.clearToasts(); U.toast('Auto battle: tap Stop to take over'); resolve(autoAction(id)); }],
       ];
       opts.forEach(([l, act, fn, dis], i) => U.dockAdd(U.button(`<span>${l}</span>${i < 9 ? `<span class="k">${i + 1}</span>` : ''}`, act, fn, (i === 0 ? 'primary' : '') + (i >= 6 ? ' third' : ''), dis ? { disabled: true } : {})));
       keyMenu(opts);
