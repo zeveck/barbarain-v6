@@ -279,7 +279,7 @@ async function battleEffects(list) {
     if (e.endBattle) return finishWin();
     if (e.phase !== undefined) {
       battle.phase = e.phase; tintCache.clear();
-      if (B.auto && B.policy !== 'auto') { B.auto = false; U.toast('The battle changes! You take over.'); }
+      if (B.auto && B.policy !== 'auto') { B.auto = false; U.toast('The battle changes! You take over.', 'handback'); }
       sfx('roar'); U.shake();
       continue;
     }
@@ -334,7 +334,7 @@ async function checkEnd() {
     return 'lose';
   }
   if (B.auto && B.policy !== 'auto' && liveParty().some(id => S.members[id].hp / stats(id).maxhp < 0.3)) {
-    B.auto = false; U.toast('Someone is badly hurt. You take over.');
+    B.auto = false; U.toast('Someone is badly hurt. You take over.', 'handback');
   }
   return null;
 }

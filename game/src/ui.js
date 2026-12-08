@@ -409,8 +409,11 @@ export function showCard({ img: bg, tint, kicker, title, text, list, buttons = [
 }
 
 // ---------- toasts ----------
-export function toast(text) {
+// key: a toast with the same key replaces the one still showing (one "You take over" at a time)
+export function toast(text, key = '') {
+  if (key) for (const old of $('#toasts').querySelectorAll('.toast')) if (old.dataset.key === key) old.remove();
   const t = el('div', { class: 'toast', text });
+  if (key) t.dataset.key = key;
   $('#toasts').append(t);
   setTimeout(() => t.remove(), 2700);
 }
