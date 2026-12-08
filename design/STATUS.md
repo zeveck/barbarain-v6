@@ -21,6 +21,14 @@ We want to make a modern-leaning text adventure. It should describe scenes and l
 /gamegen --feedback on --publish --no-confirm
 ```
 
+3. 2026-12-08:
+
+```
+/gamegen:gamegen --fix all --publish --no-confirm --out barbarain-v6
+```
+
+#1: "You take over" notices pile up in boss fights on Auto (https://github.com/zeveck/barbarain-v6/issues/1)
+
 ## Settings
 
 - Platform: both (desktop + mobile)
@@ -58,3 +66,4 @@ We want to make a modern-leaning text adventure. It should describe scenes and l
 ## Changes
 - 2026-11-13 `--feedback on`: "Report a bug" (bundled gh-feedback in game/vendor/) in the Menu and in Settings (so also from the title), Ctrl+Shift+F from anywhere (F is not a game key), repo zeveck/barbarain-v6, issue form .github/ISSUE_TEMPLATE/bug.yml. All solutions replayed with no report opened.
 - 2026-11-14 Report a bug: updated to the fixed form (gh-feedback 2026.11.14).
+- 2026-12-08 fix #1: keyed toasts (ui.js), both Auto hand-backs share one key, so a new one replaces the old (f688e61). Checked in the game at desktop and phone: three hand-backs leave one notice, other notices still stack; no errors. Notice-only change, no replays. Fresh review: no defects. pages.yml moved to the two-job template. Published; issue closed by the push.
