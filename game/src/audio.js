@@ -22,7 +22,9 @@ const SYNTH_ONLY = new Set(['ui-click', 'menu-open', 'equip', 'footsteps', 'save
 
 export function audioInit(saved) { Object.assign(settings, saved || {}); }
 
+export const gate = { hold: null };   // a controller (padplay.js): browsers don't let one start the sound
 export function unlock() {
+  if (!ctx && gate.hold?.()) return;
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;

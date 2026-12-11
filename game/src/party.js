@@ -244,7 +244,7 @@ function buildParty(body) {
     const r = el('button', { class: 'row', 'data-act': 'slot:' + slot, onclick: () => pickForSlot(id, slot) },
       U.iconCanvas(it ? itemDef(it).icon : 'empty', 32),
       el('div', { class: 'main' }, el('div', { class: 't' }, el('span', { class: 'n', text: SLOT_NAMES[slot] + ':' }), el('b', { text: it ? itemName(it) : '— empty —' })),
-        el('div', { class: 'd', text: it ? statLine(it) : (slot === 'side' ? 'A second weapon to Swap to in battle' : 'Tap to equip') })));
+        el('div', { class: 'd', text: it ? statLine(it) : (slot === 'side' ? 'A second weapon to Swap to in battle' : U.words('Tap to equip')) })));
     slots.append(r);
   }
   body.append(slots);

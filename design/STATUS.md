@@ -29,6 +29,12 @@ We want to make a modern-leaning text adventure. It should describe scenes and l
 
 #1: "You take over" notices pile up in boss fights on Auto (https://github.com/zeveck/barbarain-v6/issues/1)
 
+4. 2026-12-11, run for the owner ("Do --gamepad everywhere"):
+
+```
+--gamepad
+```
+
 ## Settings
 
 - Platform: both (desktop + mobile)
@@ -37,6 +43,7 @@ We want to make a modern-leaning text adventure. It should describe scenes and l
 - Budget: $20
 - Rounds: 2
 - 3D: no
+- Gamepad: yes
 - Feedback: on ("Report a bug" in the Menu and Settings; Ctrl+Shift+F)
 - Folder: /workspaces/gg-test3 (was empty)
 - Credit: Rich Conlan (from GAMEGEN_CREDIT; confirmed when publishing)
@@ -67,3 +74,5 @@ We want to make a modern-leaning text adventure. It should describe scenes and l
 - 2026-11-13 `--feedback on`: "Report a bug" (bundled gh-feedback in game/vendor/) in the Menu and in Settings (so also from the title), Ctrl+Shift+F from anywhere (F is not a game key), repo zeveck/barbarain-v6, issue form .github/ISSUE_TEMPLATE/bug.yml. All solutions replayed with no report opened.
 - 2026-11-14 Report a bug: updated to the fixed form (gh-feedback 2026.11.14).
 - 2026-12-08 fix #1: keyed toasts (ui.js), both Auto hand-backs share one key, so a new one replaces the old (f688e61). Checked in the game at desktop and phone: three hand-backs leave one notice, other notices still stack; no errors. Notice-only change, no replays. Fresh review: no defects. pages.yml moved to the two-job template. Published; issue closed by the push.
+- 2026-12-11 `--gamepad`: the whole game by controller (game/src/gamepad.js reads it, game/src/padplay.js says what the buttons do), with the same buttons for the same jobs as BarbarAIn. Nothing changes until one is used, except the title's "Click, or press any button".
+- 2026-12-11 Published the controller support.

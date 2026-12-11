@@ -193,7 +193,9 @@ export function openHelp() {
       '*Bag* holds your gear. Tap an item to equip it, use it, or combine two key items into something better. Comparisons show who gains what.',
       'In battle, every weapon cuts (slash), stabs (pierce) or smashes (blunt), and every foe is weak to something. A sidearm lets a fighter Swap weapons mid-battle. *Auto* plays one round for you, *Repeat* repeats your last round, and *Auto all* fights on until you tap Stop.',
       'Lost? The *Journal* has your objectives and a hint button. The game autosaves every time you enter a room.',
-    ]) body.append(el('p', { html: p.replace(/\*([^*]+)\*/g, '<em>$1</em>') }));
+    ]) body.append(el('p', { html: U.words(p).replace(/\*([^*]+)\*/g, '<em>$1</em>') }));
+    const pad = U.ui.pad?.howTo();
+    if (pad) body.append(pad);
   });
 }
 

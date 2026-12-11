@@ -13,6 +13,7 @@ import * as coreItems from './data/core-items.js';
 import * as coreEnemies from './data/core-enemies.js';
 import manifest, { CHAPTER_STARTS } from './content/manifest.js';
 import { reportBlocks } from './report.js';
+import { initPad, padState } from './padplay.js';
 
 const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
 let contentReady = Promise.resolve();
@@ -33,6 +34,7 @@ async function boot() {
   applySettings();
 
   // UI wiring
+  initPad();
   $('#btn-menu').innerHTML = U.icon('menu');
   $('#btn-menu').addEventListener('click', () => { unlock(); sfx('click'); if (B.on) openSettings(); else openMenu(); });
   $('#modal-close').innerHTML = U.icon('close');
@@ -103,7 +105,7 @@ export function showTitle() {
     playMusic('title');
   };
   if (!audioState().context || audioState().context === 'none') {
-    const b = U.button(matchMedia('(pointer: coarse)').matches ? 'Tap to begin' : 'Click to begin', 'title:start', () => { window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); }, 'primary tap-start');
+    const b = U.button(matchMedia('(pointer: coarse)').matches ? 'Tap to begin' : 'Click, or press any button', 'title:start', () => { window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); }, 'primary tap-start');
     menu.append(b);
     function k(e) { if (reportBlocks(e)) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); } }
     window.addEventListener('keydown', k);
@@ -202,7 +204,7 @@ window.__game = {
     screen: $('#game').classList.contains('on') ? (B.on ? 'battle' : 'game') : 'title',
     chapter: S.chapter, room: S.room, roomName: R.rooms[S.room]?.name, gold: S.gold, party: S.party.filter(id => S.members[id]).map(id => ({ id, level: S.members[id].level, hp: S.members[id].hp, mp: S.members[id].mp })),
     inv: { ...S.inv }, flags: Object.keys(S.flags), quests: { ...S.quests }, busy: W.busy, battle: battleState(),
-    endings: Object.keys(meta().endings || {}), modal: U.modalOpen(), card: !$('#card').classList.contains('hidden'),
+    endings: Object.keys(meta().endings || {}), modal: U.modalOpen(), card: !$('#card').classList.contains('hidden'), ...padState(),
   }),
   S: () => S, R: () => R,
   rooms: () => Object.keys(R.rooms),

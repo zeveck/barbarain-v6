@@ -330,7 +330,7 @@ function exitsOf(r = room()) {
   return out;
 }
 
-function exitLabel(x) {
+export function exitLabel(x) {
   const dest = R.rooms[x.to];
   const known = S.visited[x.to];
   const name = x.label || (known ? dest?.name : '???') || '???';

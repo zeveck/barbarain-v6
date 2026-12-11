@@ -330,6 +330,32 @@ Tullia (`e-tullia`): Temple Cellar, fight 2 `cultist-fanatic` → Tullia's redem
 | Continue text | Continue button | Space or Enter |
 | Report a bug | Menu or Settings → Report a bug | Ctrl+Shift+F, from anywhere (F is not a game key) |
 
+### Controller (any screen)
+
+Buttons are named by position; the game shows the PlayStation, Xbox or
+Nintendo names, by the controller last used, and goes back to keys the moment
+a key, the mouse or a finger is used. Nothing changes until one is used,
+except the title's "Click, or press any button". The buttons do the same jobs
+as in the original BarbarAIn.
+
+| Button | Exploring and menus | In battle |
+|---|---|---|
+| Left stick, d-pad | move the highlight: people, things, exits, replies, menus | move between the commands |
+| Bottom (✕) | choose (the same as clicking); Continue | choose |
+| Right (○) | back; close a menu | back |
+| Left (□) | "Say or do…": build a command, or spell one out | Repeat |
+| Top (△) | Bag | Auto all, and take over again |
+| L1, R1 | Bag, Party, Journal, Map, and back to the story | change target |
+| Right stick; L2, R2 | scroll the story or menu; a page at a time | scroll the log |
+| Create | Journal | — |
+| Options | Menu (and close any menu) | Settings (as the menu button) |
+
+**"Say or do…"** is the command line by controller. It offers everyday verbs
+with what the game's own buttons already show, or letters (L1 or R1, or
+"Something else…"): ✕ letter, □ delete, △ space, Options send, ○ back. It's
+off when Typed commands is off in Settings. Nothing in the game has to be
+typed. Unplugging pauses the game.
+
 ### Phone (portrait)
 
 | Action | Touch |

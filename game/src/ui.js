@@ -109,7 +109,10 @@ export function iconCanvas(idT, size = 32) {
 export const ui = {
   mode: 'phone', sceneScale: 1, sceneSmall: false,
   logEl: null, dockEl: null, tabsEl: null,
+  pad: null,   // controllers (padplay.js)
 };
+// Wording for what the player is using: "Tap…" while a controller is.
+export const words = s => (ui.pad?.on() ? ui.pad.words(s) : s);
 
 export function layout() {
   const game = $('#game');
@@ -244,7 +247,7 @@ function pushLog(node, follow = false) {
 }
 export function logHeading(text) { userScrolled = false; const h = pushLog(el('h3', { text })); anchor = h; return h; }
 export function logSay(text) {
-  const parts = String(text).split(/\n\n+/);
+  const parts = words(String(text)).split(/\n\n+/);
   let last;
   for (const p of parts) last = pushLog(el('p', { html: richText(p) }));
   return last;
@@ -289,7 +292,7 @@ export function setTabs(tabs, active, onPick) {
 export function dockClear() { $('#dock-body').innerHTML = ''; }
 export function dockAdd(node) { $('#dock-body').append(node); return node; }
 export function dockLabel(text) { return dockAdd(el('div', { class: 'row-label', text })); }
-export function dockPrompt(text) { return dockAdd(el('div', { class: 'prompt', text })); }
+export function dockPrompt(text) { return dockAdd(el('div', { class: 'prompt', text: words(text) })); }
 
 export function button(label, act, onclick, cls = '', extra = {}) {
   const b = el('button', { class: 'btn ' + cls, 'data-act': act, type: 'button', ...extra });
@@ -412,7 +415,7 @@ export function showCard({ img: bg, tint, kicker, title, text, list, buttons = [
 // key: a toast with the same key replaces the one still showing (one "You take over" at a time)
 export function toast(text, key = '') {
   if (key) for (const old of $('#toasts').querySelectorAll('.toast')) if (old.dataset.key === key) old.remove();
-  const t = el('div', { class: 'toast', text });
+  const t = el('div', { class: 'toast', text: words(text) });
   if (key) t.dataset.key = key;
   $('#toasts').append(t);
   setTimeout(() => t.remove(), 2700);

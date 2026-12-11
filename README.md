@@ -27,6 +27,11 @@ Side quests: fight your way up the five ranks of **the Pit of Shadizar**, brew a
 - **Battle:** pick Attack, Skills, Items, Defend or Swap for each fighter, then a target. **Auto** fights for you; **Repeat** does last round again. Battle speed is in Settings.
 - **Gear:** the Bag shows who gains what from every item; **Best gear** equips the strongest kit in one tap.
 - **Keyboard:** arrows or N/E/S/W to move, L look, I bag, P party, J journal, M map, 1–9 for choices, Space to continue, Esc for the menu. On wide screens you can also type commands like `take rope` or `use grapnel on wall`.
+- **Controller:** plug in a PS5 controller (USB or Bluetooth) and press any button; it works best in Chrome or Edge. Xbox, Switch and other controllers work too, with their own button names.
+  - **Left stick or d-pad:** move the highlight. **✕:** choose, or continue. **○:** back. **Right stick:** scroll the story.
+  - **□:** say or do: build a command from words, or spell one out with the on-screen letters. **△:** your Bag.
+  - **L1, R1:** Bag, Party, Journal and Map. **Create:** Journal. **Options:** the menu.
+  - **In a battle:** L1, R1 change the target, □ repeats, △ turns Auto all on and off.
 - **Found a bug?** Open the menu and pick 'Report a bug', or press Ctrl+Shift+F (you'll need a GitHub account).
 - **Phone:** everything is on big buttons at the bottom; tap the room's name to shrink the picture and get more room for the story. You can install it from your browser's menu and play full screen, even offline.
 
