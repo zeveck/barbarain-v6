@@ -69,7 +69,7 @@ function away(how) {
 // The few lines of text that name a way to press things
 function startLabel() {
   const b = $('[data-act="title:start"]');
-  if (b) b.textContent = on ? 'Begin' : matchMedia('(pointer: coarse)').matches ? 'Tap to begin' : 'Click, or press any button';
+  if (b) b.textContent = on ? 'Begin' : (!/Windows NT/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches) ? 'Tap to begin' : 'Click, or press any button';
 }
 // The bug form's × closes it: while a controller is used, that's the right-hand button.
 function reportClose() {

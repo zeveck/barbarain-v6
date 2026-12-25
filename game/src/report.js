@@ -56,7 +56,7 @@ if (fb) {
     build: window.desktop ? `desktop app (${window.desktop.platform})` : 'web',
     browser: navigator.userAgent,
     screen: `${innerWidth}x${innerHeight} @${devicePixelRatio}x`,
-    input: matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse and keyboard',
+    input: (!/Windows NT/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches) ? 'touch' : 'mouse and keyboard',
     state: flat(stateLine()).slice(0, 400),
     errors: errors.join(' | ') || 'none',
   });

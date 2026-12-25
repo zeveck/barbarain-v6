@@ -177,7 +177,8 @@ function buildSettings(body) {
   body.append(el('div', { class: 'setting' }, el('div', { class: 'lbl', text: 'Battle speed' }, el('small', { text: 'How long the pauses between blows last' })),
     el('div', { class: 'seg', style: { margin: 0 } }, ...[[1, '1×'], [2, '2×'], [99, 'Instant']].map(([v, l]) => el('button', { class: (s.speed || 1) === v ? 'on' : '', 'data-act': 'set:speed:' + v, text: l, onclick: () => { setSetting({ speed: v }); U.refreshModal(null, buildSettings); } })))));
   row('Easy mode', 'Weaker foes, more XP. Change any time.', !!S.easy, 'set:easy', v => { S.easy = v; setSetting({ easy: v }); });
-  const coarse = matchMedia('(pointer: coarse)').matches;
+  // Windows is a computer, whatever its browser says about touch (Chrome there can claim a touchscreen that isn't there, and no mouse)
+  const coarse = !/Windows NT/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches;
   if (!coarse) row('Typed commands', 'Show the command line on wide screens', s.typing !== false, 'set:typing', v => setSetting({ typing: v }));
   if (showReport()) body.append(el('div', { class: 'setting' }, el('div', { class: 'lbl', text: 'Found a bug?' }, el('small', { text: 'Tell us on GitHub (you need an account)' })),
     U.button('Report a bug', 'set:report', () => openReport())));

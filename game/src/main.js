@@ -105,7 +105,7 @@ export function showTitle() {
     playMusic('title');
   };
   if (!audioState().context || audioState().context === 'none') {
-    const b = U.button(matchMedia('(pointer: coarse)').matches ? 'Tap to begin' : 'Click, or press any button', 'title:start', () => { window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); }, 'primary tap-start');
+    const b = U.button((!/Windows NT/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches) ? 'Tap to begin' : 'Click, or press any button', 'title:start', () => { window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); }, 'primary tap-start');
     menu.append(b);
     function k(e) { if (reportBlocks(e)) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.removeEventListener('keydown', k); unlock(); preload(SFX); items(); } }
     window.addEventListener('keydown', k);
