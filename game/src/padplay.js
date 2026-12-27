@@ -13,7 +13,7 @@ import { openBag, combineItems, itemDef, itemName } from './items.js';
 import { openParty } from './party.js';
 import { openJournal, openMap, settings } from './menus.js';
 import { B } from './battle.js';
-import { fb } from './report.js';
+import { reportOpen, reportBlocks, showReport } from './report.js';
 import { pad, button, buttonName } from './gamepad.js';
 
 const $ = (s) => document.querySelector(s);
@@ -24,12 +24,15 @@ let cur = null;          // the highlighted button
 let last = { id: null, kind: null };   // the scope it's in
 let guardUntil = 0;      // choices that have only just appeared can't be picked yet
 let silent = false;      // begun by controller, which browsers don't let start the sound
+let createDown = false;  // Create went down where it opens the journal: it does as it's let go
+let pauseGame = null;    // the game's own way to pause (main.js)
 let toDetail = 0;        // the bag has just opened an item: go to what can be done with it
 let cmd = null;          // the "Say or do…" sheet, while it's open
 let bar = null, note = null, barHTML = '', noteText = '';
 const places = new Map();   // scope -> where the highlight was, to come back to
 
-export function initPad() {
+export function initPad(pause) {
+  pauseGame = pause;
   bar = el('div', { id: 'padbar', 'aria-hidden': 'true' });
   note = el('p', { id: 'padnote' });
   $('#app').append(bar);
@@ -37,8 +40,8 @@ export function initPad() {
   U.ui.pad = { on: () => on, words: padWords, howTo };
   // Browsers let a key or a click start the sound, but not a controller.
   gate.hold = () => (silent = on && !!navigator.userActivation && !navigator.userActivation.hasBeenActive);
-  addEventListener('keydown', e => { if (e.isTrusted && !['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) away('keyboard'); }, true);
-  addEventListener('pointerdown', e => { if (e.isTrusted) away(e.pointerType === 'touch' ? 'touch' : 'keyboard'); }, true);
+  addEventListener('keydown', e => { if (!reportBlocks(e) && e.isTrusted && !['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) away('keyboard'); }, true);
+  addEventListener('pointerdown', e => { if (!reportBlocks(e) && e.isTrusted) away(e.pointerType === 'touch' ? 'touch' : 'keyboard'); }, true);
   for (const ev of ['keydown', 'pointerup']) addEventListener(ev, e => { if (silent && e.isTrusted) { silent = false; unlock(); } }, true);
   requestAnimationFrame(tick);
 }
@@ -52,7 +55,7 @@ function take() {
   on = seen = true;
   document.body.classList.add('pad');
   $('#cmd-input').blur();
-  startLabel(); reportClose();
+  startLabel();
   U.layout();
 }
 function away(how) {
@@ -63,18 +66,13 @@ function away(how) {
   if (cmdOpen()) U.closeModal();
   mark(null);
   document.body.classList.remove('pad');
-  startLabel(); reportClose();
+  startLabel();
   U.layout();
 }
 // The few lines of text that name a way to press things
 function startLabel() {
   const b = $('[data-act="title:start"]');
   if (b) b.textContent = on ? 'Begin' : (!/Windows NT/.test(navigator.userAgent) && matchMedia('(pointer: coarse)').matches) ? 'Tap to begin' : 'Click, or press any button';
-}
-// The bug form's × closes it: while a controller is used, that's the right-hand button.
-function reportClose() {
-  const x = fb?.shadowRoot?.querySelector('.close-btn');
-  if (x) x.textContent = on ? (pad.family === 'ps' ? '○' : buttonName('right')) : '×';
 }
 function padWords(s) {
   return String(s).replace('Choose a target (or tap it in the picture)', 'Choose a target')
@@ -88,7 +86,7 @@ function lost() {
   if (!on || !$('#game').classList.contains('on')) return;
   if (cmdOpen()) U.closeModal();
   if (!$('#card').classList.contains('hidden')) { U.toast('Controller disconnected'); return; }   // a story card waits anyway
-  if (!U.modalOpen()) window.reportShortcut();   // the game's own way to pause
+  if (!U.modalOpen()) pauseGame();
   if (!document.querySelector('.pad-lost')) $('#modal-body').prepend(el('p', { class: 'pad-lost', text: 'Controller disconnected. Reconnect it, or use the keyboard or mouse.' }));
 }
 
@@ -107,7 +105,6 @@ function cmdOpen() {
 }
 
 function scope() {
-  if (fb?.isOpen) return { id: 'report', kind: 'report', els: [] };
   const card = $('#card');
   if (!card.classList.contains('hidden') && card.firstChild) return { id: 'card' + idOf(card.lastChild), kind: 'card', els: all('#card .btns .btn'), scroll: card };
   if (U.modalOpen()) {
@@ -199,6 +196,11 @@ function tick(ms) {
   const dt = Math.min(50, ms - lastMs); lastMs = ms;
   const ev = pad.poll(ms);
   if (ev.lost) lost();
+  if (reportOpen() || !on || ev.lost) createDown = false;
+  if (reportOpen()) {   // "Report a bug" reads the controller itself (but not one without the standard layout: ○ still closes it there)
+    if (!pad.standard && ev.pressed.includes(1)) window.gameReport.close();
+    return;
+  }
   if (ev.used) { take(); document.querySelectorAll('.pad-lost').forEach(e => e.remove()); }
   if (!on) return;
   const sc = scope();
@@ -219,6 +221,8 @@ function tick(ms) {
   settle(sc);
   if (ev.dir && !pad.waitLetGo) move(ev.dir, sc);
   else if (ev.pressed.length) pressed(ev.pressed[0], sc, ms);
+  // Create: a tap is the journal, as it's let go; a hold opens "Report a bug" (vendor/report.js).
+  if (createDown && !pad.held[8]) { createDown = false; const tab = tabOf(scope()); if (tab) openTab(tab === 'Journal' ? 'play' : 'Journal'); }
   if (ev.scroll) scrollBy(sc, ev.scroll * dt * 0.8);
   hints(ev.pressed.length ? scope() : sc);
 }
@@ -229,6 +233,8 @@ function tabAt() {   // which of those is open
   const t = title();
   return TABS.includes(t) ? t : /^Combine .*…$/.test(t) ? 'Bag' : /: (Weapon|Sidearm|Body|Head|Off|Trinket)/i.test(t) ? 'Party' : null;
 }
+// The one open, where the controller can turn between them
+const tabOf = (sc) => (sc.kind === 'room' || sc.kind === 'modal' && !W.W.busy && !B.on && $('#game').classList.contains('on')) && tabAt();
 function openTab(name) {
   if (U.modalOpen()) U.closeModal();
   ({ Bag: openBag, Party: openParty, Journal: openJournal, Map: openMap })[name]?.();
@@ -236,16 +242,15 @@ function openTab(name) {
 
 function pressed(i, sc, ms) {
   const k = sc.kind;
-  if (k === 'report') { if (i === 1) fb.close(); return; }   // a bug report needs a keyboard: the controller only closes it
   if (k === 'begin') { if (i < 4 || i === 9) sc.els[0].click(); return; }
   if (k === 'title') { if (i === 0) press(cur, sc); return; }
   if (i === 6 || i === 7) { scrollBy(sc, (i === 6 ? -0.8 : 0.8) * (sc.scroll?.clientHeight || 0), 'smooth'); return; }
   if (i === 0) { if (ms >= guardUntil || k === 'told') press(cur, sc); return; }
   if (k === 'card') return;
   if (k === 'cmd') { cmdPressed(i, sc); return; }
-  const tab = (k === 'room' || k === 'modal' && !W.W.busy && !B.on && $('#game').classList.contains('on')) && tabAt();
+  const tab = tabOf(sc);
   if (tab && (i === 4 || i === 5)) { openTab(TABS[(TABS.indexOf(tab) + (i === 4 ? -1 : 1) + TABS.length) % TABS.length]); return; }
-  if (tab && i === 8) { openTab(tab === 'Journal' ? 'play' : 'Journal'); return; }
+  if (tab && i === 8) { createDown = true; return; }   // see tick
   if (k === 'modal') {
     if (i === 9) U.closeModal();
     if (i !== 1) return;
@@ -302,7 +307,7 @@ function howTo() {
   return el('div', { class: 'how-pad', html: '<p><em>Controller</em>: the left stick or d-pad moves the highlight.</p>' + [
     line('bottom', 'choose, or continue'), line('right', 'back, or cancel'), line('left', 'say or do: build a command, or spell one out (in battle: Repeat)'),
     line('top', 'bag (in battle: Auto all, or take over)'), line(['l1', 'r1'], 'Bag, Party, Journal, Map (in battle: change target)'),
-    line('rstick', 'scroll the story'), line(['l2', 'r2'], 'scroll a page'), line('create', 'Journal'), line('options', 'menu')].join('')
+    line('rstick', 'scroll the story'), line(['l2', 'r2'], 'scroll a page'), line('create', 'Journal'), ...(showReport() ? [line('create', 'held: report a bug')] : []), line('options', 'menu')].join('')
     + (pad.standard ? '' : '<p>Controllers work best in Chrome or Edge.</p>') });
 }
 

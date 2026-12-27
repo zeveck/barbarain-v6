@@ -32,7 +32,7 @@ Side quests: fight your way up the five ranks of **the Pit of Shadizar**, brew a
   - **□:** say or do: build a command from words, or spell one out with the on-screen letters. **△:** your Bag.
   - **L1, R1:** Bag, Party, Journal and Map. **Create:** Journal. **Options:** the menu.
   - **In a battle:** L1, R1 change the target, □ repeats, △ turns Auto all on and off.
-- **Found a bug?** Open the menu and pick 'Report a bug', or press Ctrl+Shift+F (you'll need a GitHub account).
+- **Found a bug?** Open the menu and pick 'Report a bug', or press Ctrl+Shift+F, or hold Create on a controller for a second.
 - **Phone:** everything is on big buttons at the bottom; tap the room's name to shrink the picture and get more room for the story. You can install it from your browser's menu and play full screen, even offline.
 
 The game autosaves every time you enter a room, and has three save slots. Losing a battle lets you retry it straight away. Before the big choice and before the final choice the game keeps special saves, so you can go back and find the other endings.

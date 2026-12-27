@@ -12,7 +12,7 @@ import * as partyData from './data/party-data.js';
 import * as coreItems from './data/core-items.js';
 import * as coreEnemies from './data/core-enemies.js';
 import manifest, { CHAPTER_STARTS } from './content/manifest.js';
-import { reportBlocks } from './report.js';
+import { reportBlocks, setupReport } from './report.js';
 import { initPad, padState } from './padplay.js';
 
 const CHAPTERS = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
@@ -34,7 +34,7 @@ async function boot() {
   applySettings();
 
   // UI wiring
-  initPad();
+  initPad(pauseGame);
   $('#btn-menu').innerHTML = U.icon('menu');
   $('#btn-menu').addEventListener('click', () => { unlock(); sfx('click'); if (B.on) openSettings(); else openMenu(); });
   $('#modal-close').innerHTML = U.icon('close');
@@ -191,12 +191,13 @@ function onKey(e) {
   else if (k === '/' || k === 't') { const i = $('#cmd-input'); if (i && i.offsetParent) { e.preventDefault(); i.focus(); } }
 }
 
-// Ctrl+Shift+F (index.html) pauses the game the usual way before the report opens:
+// Pauses the game the usual way before a bug report opens, or when the controller goes:
 // the Menu, or Settings in battle (as the menu button does). A story card waits for the player anyway.
-window.reportShortcut = () => {
+function pauseGame() {
   if (!$('#game').classList.contains('on') || U.modalOpen() || !$('#card').classList.contains('hidden')) return;
   if (B.on) openSettings(); else openMenu();
-};
+}
+setupReport(pauseGame);
 
 // ---------- debug hook (for play-testing; reads state and sets up situations) ----------
 window.__game = {

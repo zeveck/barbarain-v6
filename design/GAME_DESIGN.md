@@ -347,7 +347,8 @@ as in the original BarbarAIn.
 | Top (△) | Bag | Auto all, and take over again |
 | L1, R1 | Bag, Party, Journal, Map, and back to the story | change target |
 | Right stick; L2, R2 | scroll the story or menu; a page at a time | scroll the log |
-| Create | Journal | — |
+| Create | Journal (as it's let go) | — |
+| Create, held for a second | Report a bug | Report a bug |
 | Options | Menu (and close any menu) | Settings (as the menu button) |
 
 **"Say or do…"** is the command line by controller. It offers everyday verbs
